@@ -69,11 +69,12 @@ Primary:
 - Vitest guide: https://vitest.dev/guide/
 - Vitest 5 announcement: https://vitest.dev/blog/vitest-5
 - Migration guide (including Vitest 4 and 5): https://vitest.dev/guide/migration/
+- Vitest 5 migration prerequisites and Yarn peer dependency: https://vitest.dev/guide/migration/#migrating-to-vitest-5-0
 - Mocking: https://vitest.dev/guide/mocking
 - Timers: https://vitest.dev/guide/mocking/timers
 - Browser Mode: https://vitest.dev/guide/browser/
 
-Calibration takeaway: understand the installed major before reasoning about mock lifecycle. Vitest 4 changed `vi.restoreAllMocks` semantics; Vitest 5 defaults `clearMocks` to true, so explicit manual clearing is not universally required. Understand hoisted mocks, fake timers and execution environment before calling a test deterministic. Browser Mode is appropriate when real browser behavior matters, not as a universal replacement for fast DOM-shim tests.
+Calibration takeaway: understand the installed major before reasoning about mock lifecycle. Vitest 4 changed `vi.restoreAllMocks` semantics; Vitest 5 defaults `clearMocks` to true, so explicit manual clearing is not universally required. Vitest 5 requires Node >=22.12 and Vite >=6.4; with Yarn, the Vitest-consuming workspace must explicitly declare the `vite` peer unlike managers that install peers automatically. Understand hoisted mocks, fake timers and execution environment before calling a test deterministic. Browser Mode is appropriate when real browser behavior matters, not as a universal replacement for fast DOM-shim tests.
 
 ### Testing Library
 
@@ -111,23 +112,25 @@ Primary:
 
 - Node.js Packages / `type`, `exports`, `imports`, conditional exports: https://nodejs.org/api/packages.html
 - Node.js ECMAScript modules: https://nodejs.org/api/esm.html
+- Node.js CommonJS `require(esm)` compatibility and async-module errors: https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require
 - Node.js native TypeScript execution/type stripping: https://nodejs.org/api/typescript.html
 - npm package.json reference: https://docs.npmjs.com/cli/configuring-npm/package-json
 
-Calibration takeaway: `exports` encapsulates undeclared subpaths and can make an existing package change breaking. Review ESM/CJS, conditions, public subpaths, published files, declarations and peer/singleton dependencies from the consumer's perspective. Modern Node native TypeScript stripping performs no type checking, ignores `tsconfig` transforms such as `paths`, requires correct type-import semantics, and intentionally refuses TypeScript stripping under `node_modules`; do not treat native `.ts` execution as proof a source-TypeScript package is consumable. Do not require package-authoring fields in private applications.
+Calibration takeaway: `exports` encapsulates undeclared subpaths and can make an existing package change breaking. Review ESM/CJS, conditions, public subpaths, published files, declarations and peer/singleton dependencies from the consumer's perspective. Modern Node native TypeScript stripping performs no type checking, ignores `tsconfig` transforms such as `paths`, requires correct type-import semantics, and intentionally refuses TypeScript stripping under `node_modules`; do not treat native `.ts` execution as proof a source-TypeScript package is consumable. Modern Node 20.19+/22.12+ can `require(esm)` for synchronous module graphs; top-level await still yields `ERR_REQUIRE_ASYNC_MODULE` and old engine ranges or namespace mismatches still matter. Do not require package-authoring fields in private applications.
 
 ## TypeScript
 
 Primary:
 
 - TypeScript 6.0 release notes: https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html
+- TypeScript 6.0 announcement / TS5112: https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/
 - exactOptionalPropertyTypes: https://www.typescriptlang.org/tsconfig/exactOptionalPropertyTypes.html
 - noUncheckedIndexedAccess: https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html
 - noUncheckedSideEffectImports: https://www.typescriptlang.org/tsconfig/noUncheckedSideEffectImports.html
 - verbatimModuleSyntax: https://www.typescriptlang.org/tsconfig/verbatimModuleSyntax.html
 - moduleResolution: https://www.typescriptlang.org/tsconfig/moduleResolution.html
 
-Calibration takeaway: compiler flags are contract tools, not mandatory style settings. TypeScript 6.0 changes several defaults and removes/deprecates legacy options, including removal of `moduleResolution: classic`/`outFile` and deprecation of `moduleResolution: node`/`node10`, `baseUrl`, ES5 target and other legacy paths. Check the installed compiler: a TS6 removal can be a compile blocker, while a deprecation or omitted default should not be misreported as a current runtime bug.
+Calibration takeaway: compiler flags are contract tools, not mandatory style settings. TypeScript 6.0 changes several defaults and removes/deprecates legacy options, including removal of `moduleResolution: classic`/`outFile` and deprecation of `moduleResolution: node`/`node10`, `baseUrl`, ES5 target and other legacy paths. Check the installed compiler: a TS6 removal can be a compile blocker, while a deprecation or omitted default should not be misreported as a current runtime bug. TS5112 is specific to `tsc foo.ts` alongside a discovered `tsconfig.json`; use `tsc -p` or `--ignoreConfig` based on intent.
 
 ## Accessibility
 
@@ -155,18 +158,21 @@ Calibration takeaway: reason about effective cancellation/deadlines and resource
 Primary:
 
 - Current Rust release notes: https://doc.rust-lang.org/stable/releases.html
+- Rust 1.99 announcement (C-ABI variadic definitions and Box ownership): https://blog.rust-lang.org/2026/10/01/Rust-1.99.0/
 - Rust 2024 unsafe operations in unsafe functions: https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html
 - Rust 2024 newly unsafe functions: https://doc.rust-lang.org/stable/edition-guide/rust-2024/newly-unsafe-functions.html
 - Rust 2024 unsafe attributes: https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-attributes.html
 - Rust 2024 unsafe extern blocks: https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html
 
-Calibration takeaway: edition migration can add required syntax but cannot prove safety invariants. Review against the crate's MSRV and edition. Current compiler lints may expose additional correctness risks, but avoid speculative `#[inline]`, hasher, `Cow`, or dynamic-dispatch performance findings without evidence.
+Calibration takeaway: Rust 1.99 makes C-ABI variadic definitions stable, though argument and ownership invariants remain unsafe contracts; reclaim-after-`Box::leak` is especially risky. Edition migration can add required syntax but cannot prove safety invariants. Review against the crate's MSRV and edition. Current compiler lints may expose additional correctness risks, but avoid speculative `#[inline]`, hasher, `Cow`, or dynamic-dispatch performance findings without evidence.
 
 ## Python
 
 Primary:
 
-- Python 3.14 release/download information: https://www.python.org/downloads/
+- Python 3.15 stable release (October 9, 2026): https://blog.python.org/2026/10/python-3150-final-is-here/
+- Python 3.15 what's new / PEP 810 lazy imports / PEP 686 UTF-8: https://docs.python.org/3.15/whatsnew/3.15.html
+- Python 3.14 release history: https://www.python.org/downloads/
 - Python free-threading support: https://docs.python.org/3/howto/free-threading-python.html
 - C API extension support for free threading: https://docs.python.org/3/howto/free-threading-extensions.html
 - asyncio tasks / TaskGroup / cancellation: https://docs.python.org/3/library/asyncio-task.html
@@ -174,7 +180,7 @@ Primary:
 - install requirements vs environment requirements: https://packaging.python.org/en/latest/discussions/install-requires-vs-requirements/
 - pyproject metadata/specification: https://packaging.python.org/en/latest/specifications/pyproject-toml/
 
-Calibration takeaway: cancellation is control flow and should normally propagate after cleanup. Reusable-library dependencies and concrete application environments have different version-pinning goals. Python 3.14 officially supports free-threaded CPython, but it remains a distinct build/runtime mode; only apply no-GIL thread-safety/extension rules when the repository explicitly supports or tests that mode.
+Calibration takeaway: cancellation is control flow and should normally propagate after cleanup. Reusable-library dependencies and concrete application environments have different version-pinning goals. Python 3.15 lazy imports can defer registration, initialization and import errors until first name use; UTF-8 is now the default text encoding. Python 3.14+ supports free-threaded CPython, but it remains a distinct runtime/build mode; only apply no-GIL thread-safety/extension rules when the repository explicitly supports/tests that mode.
 
 ## PHP
 
@@ -184,7 +190,7 @@ Primary:
 - PHP 8.5 release: https://www.php.net/releases/8.5/en.php
 - PHP release/news page: https://www.php.net/
 
-Calibration takeaway: property hooks/asymmetric visibility and later language features are useful only when supported by the project's declared runtime and when they strengthen a real contract. Laravel/Symfony conventions are framework-specific, not universal PHP requirements. As of the September 2026 calibration, PHP 8.6 is still a pre-release testing line; do not apply preview-only 8.6 behavior to production projects unless they explicitly target it. Refresh this statement when 8.6 becomes stable.
+Calibration takeaway: property hooks/asymmetric visibility and later language features are useful only when supported by the project's declared runtime and when they strengthen a real contract. Laravel/Symfony conventions are framework-specific, not universal PHP requirements. As of November 2, 2026, PHP 8.6 is still a release-candidate testing line; do not apply preview-only 8.6 behavior to production projects unless they explicitly target it. Refresh this statement when 8.6 becomes stable.
 
 ## Review-quality policy
 

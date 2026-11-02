@@ -49,17 +49,17 @@ For Vite 8+, it also understands the Rolldown migration: production builds and d
 
 Owns web-test reliability and behavioral confidence: Vitest/Jest mock/timer lifecycle, test isolation, Testing Library semantics, Playwright locators/auto-waiting, DOM-shim vs browser mismatches, and async/flakiness mechanics.
 
-Version calibration now includes Vitest 4's changed restore semantics and Vitest 5's default `clearMocks: true`, preventing stale advice that demands explicit clearing when the installed runner already provides it.
+Vitest calibration covers v4 restore semantics and v5 default `clearMocks: true`, Node/Vite prerequisites, and the explicit Vite peer requirement for Yarn workspaces. No blanket clearing or peer-install advice is issued without version/package-manager evidence.
 
 ### `js-package-reviewer`
 
 Owns JavaScript package-consumer boundaries: Node `type`, ESM/CJS/extensions, `exports`/`imports`/conditions, declaration/runtime parity, peer/singleton dependencies, `sideEffects`, published artifacts, workspace dependencies and semver compatibility.
 
-Modern Node native TypeScript support does not weaken those boundaries: Node intentionally does not strip TypeScript in `node_modules`, so source-TypeScript publishing still requires an explicit consumer/runtime contract.
+Modern Node native TypeScript support does not weaken those boundaries: Node does not strip TypeScript in `node_modules`, so publishing source TypeScript needs a consumer/runtime contract. Conversely modern Node can `require(esm)` for a synchronous ESM graph; top-level await, engine range and namespace shape still determine interoperability.
 
 ### `ts-frontend-reviewer`
 
-Owns frontend TypeScript compiler/runtime alignment, boundary validation, state/async contracts and browser APIs. For TypeScript 6.0+, it accounts for changed defaults and removed/deprecated legacy options instead of applying TS 5 assumptions.
+Owns frontend TypeScript compiler/runtime alignment, boundary validation, state/async contracts and browser APIs. For TypeScript 6.0+, it accounts for changed defaults, removed/deprecated legacy options and TS5112 for file-specific CLI builds alongside `tsconfig.json`, without flagging valid `tsc -p` invocation.
 
 ### `ts-backend-reviewer`
 
@@ -79,7 +79,7 @@ Manifest lookup walks from changed files toward the repository root so monorepo 
 
 ### TypeScript
 
-Review compiler/runtime reality rather than source syntax alone. Important optional checks include `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noUncheckedSideEffectImports`, `verbatimModuleSyntax`, and a `moduleResolution` mode consistent with the actual runtime/bundler. TypeScript 6.0 changed defaults and removed/deprecated legacy options; those checks are strictly version-gated.
+Review compiler/runtime reality rather than source syntax alone. Important optional checks include `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noUncheckedSideEffectImports`, `verbatimModuleSyntax`, and a `moduleResolution` mode consistent with the actual runtime/bundler. TypeScript 6.0 changed defaults, removed/deprecated legacy options, and raises TS5112 on file-specific `tsc` arguments beside `tsconfig.json`; these checks are version-gated.
 
 ### React
 
@@ -91,11 +91,11 @@ For Vite 8, reason about Rolldown rather than old Rollup/esbuild implementation 
 
 ### Web testing
 
-Vitest mock lifecycle is version-sensitive. Vitest 5 defaults `clearMocks` on; Vitest 4 changed `vi.restoreAllMocks` behavior. Testing Library and Playwright guidance remains user-facing/semantic and synchronization-focused rather than selector-style dogma.
+Vitest mock lifecycle is version-sensitive. Vitest 5 defaults `clearMocks` on, requires Node >=22.12/Vite >=6.4, and Yarn needs an explicit compatible Vite peer; Vitest 4 changed `vi.restoreAllMocks` behavior. Testing Library and Playwright guidance remains user-facing/semantic and synchronization-focused rather than selector-style dogma.
 
 ### Node / packages
 
-Native Node TypeScript stripping is now stable in modern Node lines, but it ignores `tsconfig` transformations and performs no typechecking. Runtime reviewers identify this execution mode before interpreting aliases/imports; package reviewers continue to enforce real consumer packaging boundaries because Node does not strip TypeScript in `node_modules`.
+Native Node TypeScript stripping is now stable in modern Node lines, but it ignores `tsconfig` transformations and performs no typechecking. Modern CJS can require synchronous ESM, so `ERR_REQUIRE_ESM` advice must be engine/graph-aware. Runtime reviewers identify this execution mode before interpreting aliases/imports; package reviewers continue to enforce real consumer packaging boundaries because Node does not strip TypeScript in `node_modules`.
 
 ### Accessibility
 
@@ -107,15 +107,15 @@ Go 1.27 adds generic methods and `testing/synctest.Sleep`. Reviewers must check 
 
 ### Rust
 
-Rust 1.98 is current during this refresh; the existing Rust 2024 unsafe/soundness coverage remains valid. Continue to review against MSRV/edition and avoid speculative `#[inline]`, hasher, `Cow`, or generics-vs-dynamic-dispatch performance findings without evidence.
+Rust 1.99.1 is the latest stable patch as of November 2, 2026; 1.99 stabilizes C-ABI variadic definitions and tightens reclaim-after-`Box::leak` guidance; the existing Rust 2024 unsafe/soundness coverage remains valid. Continue to review against MSRV/edition and avoid speculative `#[inline]`, hasher, `Cow`, or generics-vs-dynamic-dispatch performance findings without evidence.
 
 ### Python
 
-Python 3.14 officially supports free-threaded CPython. The Python reviewer only activates no-GIL-specific thread/extension checks when the repository explicitly supports/tests that runtime mode; `requires-python >=3.14` alone is not evidence. Existing cancellation/TaskGroup and package-policy calibration remains valid.
+Python 3.15 became stable October 9, 2026. Explicit/global lazy imports defer registration side effects and error timing, while text files default to UTF-8. The reviewer requires a concrete lifecycle/encoding impact rather than banning lazy imports. Free-threading is supported since 3.14 but remains a distinct runtime/build mode; `requires-python >=3.14` or an installer bundling support is not evidence. Existing cancellation/TaskGroup and package-policy calibration remains valid.
 
 ### PHP
 
-PHP 8.4/8.5 guidance remains current for stable production lines. PHP 8.6 is still a pre-release testing line in the September 2026 refresh, so preview-only behavior must not be applied unless a project explicitly targets it.
+PHP 8.4/8.5 guidance remains current for stable production lines. As of November 2, 2026, PHP 8.6 is still at release candidate RC4, so preview-only behavior must not be applied unless a project explicitly targets it.
 
 ## Reviewer quality policy
 
@@ -135,7 +135,9 @@ A pattern appearing in a best-practice guide is not sufficient by itself.
 
 Calibration includes React prop mutation and Compiler memoization, Vite client secrets, Playwright fixed waits, package subpath exports, TanStack Query identity, Go context timeout calibration, WCAG target sizing, test false-green/reachability cases, native Node TypeScript ignoring `tsconfig` paths, and Vitest 5's default mock-history clearing.
 
-These behavioral fixtures complement—not replace—the cheap prompt/routing/factual smoke tests. They are expected to have some model variance, so they should inform calibration trends rather than become a mandatory install gate.
+These behavioral fixtures complement—not replace—the cheap prompt/routing/factual smoke tests.New paired cases exercise Python 3.15 lazy initialization versus legitimate lazy imports; TS6 TS5112 versus project `tsc -p`; modern Node synchronous versus top-level-await ESM require; and Vitest 5 Yarn missing versus declared Vite peer.
+
+ They are expected to have some model variance, so they should inform calibration trends rather than become a mandatory install gate.
 
 ## Experimental production reviewers
 

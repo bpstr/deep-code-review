@@ -20,7 +20,7 @@ For each relevant language/runtime, report declared or lockfile-resolved version
 - Vite and meta-framework versions
 - Go toolchain/module Go version
 - Rust edition/MSRV/toolchain when declared
-- Python `requires-python`/tool configuration
+- Python `requires-python`/tool configuration, including 3.15-only syntax when relevant
 - PHP runtime constraint
 - other clearly relevant runtimes
 
@@ -46,6 +46,7 @@ Never start the application, evaluate setup.py or execute Maven/Gradle/Composer 
 - important package entry/exports/peer-dependency signals
 - for server TypeScript, execution mode when inferable: compiled `tsc`, `tsx`/`ts-node`/loader, bundler, or native Node TypeScript stripping
 - if native Node TypeScript is used, record Node version, whether explicit typechecking exists, and any `tsconfig`-only transforms such as `paths` that Node execution will ignore
+- for CJS `require(esm)` consumers, record the Node engine range and whether the ESM graph is synchronous or contains top-level await
 
 ### Frontend/runtime features
 When relevant, report presence and version/config evidence for:
@@ -65,24 +66,29 @@ Report detected test tools and environments:
 - jsdom/happy-dom/Browser Mode/real-browser settings
 - retries, parallelism, projects, or notable test isolation configuration when explicit
 - mock lifecycle configuration (`clearMocks`, `resetMocks`, `restoreMocks`) when it changes major-version defaults or reviewed behavior
+- for Vitest 5, record Node/Vite compatibility and whether a Yarn workspace declares the required Vite peer, unless another package manager resolves it
 
 ### TypeScript/configuration
-Summarize relevant compiler flags and module-resolution mode rather than dumping the full config. Record the TypeScript major because TypeScript 6.0 changes defaults and removes/deprecates several legacy options.
+Summarize relevant compiler flags and module-resolution mode rather than dumping the full config. Record the TypeScript major because TypeScript 6.0 changes defaults, removes/deprecates legacy options, and raises TS5112 for `tsc file.ts` with a local `tsconfig.json`.
 
 ### Python runtime mode
-When Python is relevant, record ordinary GIL-enabled CPython versus an explicitly supported free-threaded build only when repository evidence exists (`PYTHON_GIL`, `-X gil`, free-threaded CI/wheels/build docs, or equivalent). Do not infer free-threading from Python 3.14 alone.
+When Python is relevant, record ordinary GIL-enabled CPython versus an explicitly supported free-threaded build only when repository evidence exists (`PYTHON_GIL`, `-X gil`, free-threaded CI/wheels/build docs, or equivalent). Do not infer free-threading from Python 3.14/3.15 alone. When Python 3.15 is supported, note evidence for explicit/global lazy imports (`lazy`, `-X lazy_imports`, `PYTHON_LAZY_IMPORTS`, `__lazy_modules__`) and any encoding compatibility constraints; never execute imports while profiling.
 
 ### Review constraints
 List version-sensitive rules reviewers must respect, for example:
 - "React 18: do not assume React 19 APIs"
 - "Vite 8: production/dependency bundling uses Rolldown; deprecated Rollup/esbuild aliases may still be compatibility paths"
 - "TypeScript 6: omitted defaults and legacy-option behavior differ from TypeScript 5"
+- "TypeScript 6: file-specific tsc commands with a local tsconfig fail TS5112; tsc -p is valid"
 - "Node runs .ts natively: tsconfig paths/transforms are not execution semantics"
+- "Node require(esm): supported synchronous ESM graphs load; top-level await prevents synchronous require"
 - "Vitest 5: clearMocks defaults true"
+- "Vitest 5/Yarn: the Vite peer must be declared; check compatible Node and Vite versions"
 - "Go 1.27: generic methods are valid"
 - "package is publishable: exports/peer/type declarations are consumer contracts"
 - "pure SPA: do not invent SSR hydration findings"
 - "free-threaded CPython explicitly supported: do not rely on implicit GIL serialization"
+- "Python 3.15: lazy imports defer initialization/errors and default text encoding is UTF-8"
 - "Drupal 7: do not apply modern content entity query/render-context APIs"
 - "Spring 6+ class proxy: protected/package-visible transactional methods can be advised"
 - "Laravel connection after_commit enabled: per-job afterCommit is not required"

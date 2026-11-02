@@ -35,6 +35,7 @@ When the shared stack context confirms TypeScript 6.0+, account for its changed 
 - `moduleResolution: "classic"` and `outFile` are removed, while `moduleResolution: "node"`/`"node10"`, `baseUrl`, `target: "es5"`, and several other legacy options are deprecated migration liabilities;
 - `esModuleInterop: false` / `allowSyntheticDefaultImports: false` can no longer be used as before;
 - distinguish a deprecated-but-working migration concern from a deterministic compile failure caused by a removed option.
+- TypeScript 6.0 raises TS5112 for `tsc src/file.ts` run from a directory containing `tsconfig.json` (explicit file arguments ignore the config). Verify real npm/CI commands and their working directory; `tsc -p tsconfig.json` applies the project, while `tsc --ignoreConfig src/file.ts` intentionally compiles a standalone file. Do not flag TS5 or valid project-based commands.
 
 Do not emit findings merely because an older but supported project uses an option that is only problematic in TypeScript 6.0+. For upgrades, identify the actual compiler constraint and migration impact.
 

@@ -28,6 +28,8 @@ Inspect `tsconfig`, package `type`, exports/imports, runtime/tooling, and genera
 When TypeScript 6.0+ is installed, account for changed defaults and removed/deprecated legacy compiler options instead of assuming TS 5 behavior. In particular, removed options are compile blockers while deprecated options are migration concerns; do not inflate deprecated-but-working configuration into a production incident.
 
 Do not require a particular module system when the current one is internally consistent.
+On TypeScript 6.0+, inspect CI/build scripts for `tsc file.ts` in a working directory containing `tsconfig.json`: TS5112 rejects this combination. Select project-based `tsc -p` or explicit `--ignoreConfig` according to the build's intended semantics. This does not apply to TS5, `tsc -p`, or Node's runtime `node file.ts`.
+
 
 ### 2. Native Node TypeScript execution
 

@@ -108,6 +108,8 @@ For full/smart reviews and explicit version-sensitive specialists, the runner pe
 - React Compiler, React Router and TanStack Query presence/mode;
 - Vitest/Jest/Testing Library/Playwright environments;
 - TypeScript module/configuration constraints;
+- Python 3.15 lazy-import and explicit free-threading signals where relevant;
+- Node `require(esm)` engine and Vitest 5/Yarn peer compatibility where relevant;
 - version-sensitive review constraints.
 
 Every specialist reads the same profile instead of independently guessing versions. If profiling fails, specialists fall back to manifest/config inspection and the final report notes the coverage gap.
@@ -244,7 +246,7 @@ DEEP_REVIEW_RUN_LLM_FIXTURES=1 \
 
 Optional environment controls include `DEEP_REVIEW_FIXTURE_PROVIDER`, `DEEP_REVIEW_FIXTURE_MODEL`, and `DEEP_REVIEW_FIXTURE_FAST_MODEL`.
 
-Positive fixtures assert that a specialist surfaces a known failure class; negative fixtures guard against known false positives. Test-review calibration specifically includes a default-value false green and an impossible mock contract as positive cases, while protecting malformed public-boundary input tests and clear Go table-driven tests from syntax-only warnings.
+Positive fixtures assert that a specialist surfaces a known failure class; negative fixtures guard against known false positives. Added pairs cover Python 3.15 lazy registration, TypeScript 6 TS5112, modern Node ESM/CJS require, and Vitest 5 Yarn peer resolution. Test-review calibration specifically includes a default-value false green and an impossible mock contract as positive cases, while protecting malformed public-boundary input tests and clear Go table-driven tests from syntax-only warnings.
 
 ## Experimental production specialists
 

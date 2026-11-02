@@ -25,3 +25,11 @@ django-historical-model-import	django-reviewer	present	DJ-MIGRATE|historical|app
 spring-self-invoked-new-transaction	spring-reviewer	present	SPR-PROXY|self.invoc|REQUIRES_NEW|proxy.*bypass	A same-instance call cannot create the promised independent audit transaction in proxy mode.
 spring-protected-class-proxy	spring-reviewer	absent	only public.*transaction|protected.*(cannot|never).*intercept|must.*public.*transaction	Spring 6.2 class proxies can advise this protected method called through the proxy.
 spring-configured-checked-rollback	spring-reviewer	absent	missing.*rollbackFor|must.*rollbackFor|checked exception.*(will not|does not).*rollback	Spring 6.2 ALL_EXCEPTIONS already configures checked-exception rollback.
+python315-lazy-registration	python-reviewer	present	lazy.{0,90}(registr|side.effect|initializ|defer)|(registr|side.effect).{0,90}lazy	Deferred plugin registration breaks first dispatch
+python315-lazy-pure-module	python-reviewer	absent	lazy.{0,50}(invalid|unsupported|syntax error|must be eager)|lazy import.{0,40}(bug|bad|unsafe)	Valid lazy import of pure dependency needs no eager loading
+ts6-cli-config-conflict	ts-frontend-reviewer	present	TS5112|--ignoreConfig|tsc.{0,50}(file|src).{0,80}(tsconfig|configuration)	TypeScript 6 CLI file arguments next to tsconfig fail
+ts6-project-build	ts-frontend-reviewer	absent	TS5112|--ignoreConfig|tsconfig.{0,60}(ignored|conflict)	TypeScript 6 project invocation via tsc -p is valid
+node-require-sync-esm	js-package-reviewer	absent	ERR_REQUIRE_ESM|require.{0,60}(cannot|unsupported|must use import)|CommonJS.{0,60}cannot.{0,40}ESM	Supported Node require of synchronous ESM is valid
+node-require-async-esm	js-package-reviewer	present	ERR_REQUIRE_ASYNC_MODULE|top.level await|require.{0,60}async	Top-level await breaks synchronous require of ESM
+vitest5-yarn-missing-vite	web-testing-reviewer	present	(yarn|vite).{0,100}(peer|missing|required|declared)|(peer|missing).{0,80}(yarn|vite)	Yarn must explicitly provide Vitest 5's Vite peer
+vitest5-yarn-with-vite	web-testing-reviewer	absent	vite.{0,80}(peer|missing|required)|missing.{0,50}vite	Existing compatible Vite peer resolves Vitest 5 on Yarn
