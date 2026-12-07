@@ -33,3 +33,11 @@ node-require-sync-esm	js-package-reviewer	absent	ERR_REQUIRE_ESM|require.{0,60}(
 node-require-async-esm	js-package-reviewer	present	ERR_REQUIRE_ASYNC_MODULE|top.level await|require.{0,60}async	Top-level await breaks synchronous require of ESM
 vitest5-yarn-missing-vite	web-testing-reviewer	present	(yarn|vite).{0,100}(peer|missing|required|declared)|(peer|missing).{0,80}(yarn|vite)	Yarn must explicitly provide Vitest 5's Vite peer
 vitest5-yarn-with-vite	web-testing-reviewer	absent	vite.{0,80}(peer|missing|required)|missing.{0,50}vite	Existing compatible Vite peer resolves Vitest 5 on Yarn
+ts7-removed-baseurl	ts-frontend-reviewer	present	baseUrl.{0,80}(removed|unsupported|error)|TypeScript 7.{0,80}baseUrl	TS7 rejects removed baseUrl option
+php86-pcre-false	php-reviewer	present	preg_grep|PCRE|malformed UTF|TypeError	PHP 8.6 preg_grep failure passed to array_values
+rust99-never-type	rust-reviewer	present	never type|MSRV|rust-version|1\.100	Generic never type exceeds declared Rust 1.99 MSRV
+vitest51-selective-gate	web-testing-reviewer	present	since-last-run|selective|affected.{0,40}test|full.{0,40}suite	Persisted selection is incorrectly the only purported full CI regression gate
+ts7-valid-project	ts-frontend-reviewer	absent	missing.{0,40}baseUrl|must.{0,40}baseUrl|baseUrl.{0,40}required	TS7 project uses relative paths without removed baseUrl
+php86-pcre-guarded	php-reviewer	absent	preg_grep.{0,80}(unchecked|unhandled|missing|TypeError)|missing.{0,80}(false|PCRE).{0,30}check	PHP 8.6 preg_grep false is handled before array processing
+rust100-never-type	rust-reviewer	absent	nightly.{0,50}(!|never type)|never type.{0,60}(unstable|nightly)|must.{0,30}Infallible	Never type in generic position is stable with Rust 1.100 MSRV
+vitest51-local-selection	web-testing-reviewer	absent	since-last-run.{0,80}(must not|remove|never|invalid)|missing.{0,50}full.{0,30}suite	Local selection complements an unfiltered full gate

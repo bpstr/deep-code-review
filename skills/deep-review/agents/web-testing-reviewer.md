@@ -45,6 +45,7 @@ Read the installed Vitest major before reasoning about mock cleanup:
 - Vitest 5 enables `clearMocks` by default, clearing mock call history before each test while leaving implementations intact. A Vitest 5 suite is not missing isolation merely because it does not call `vi.clearAllMocks()` manually;
 - tests that intentionally rely on call history recorded in module setup or `beforeAll` can change behavior under Vitest 5's default and should opt into/configure the intended semantics explicitly.
 - Vitest 5 requires Node.js >=22.12.0 and Vite >=6.4.0. Check the effective runtime and resolved peer rather than assuming the manifest's range is the runtime.
+- Vitest 5.1 introduces experimental `--since-last-run` selection based on recorded loaded files and their modification times. It is suitable for local iteration, but a cached selective run must not masquerade as a full regression gate; external inputs not tracked as loaded files and cached histories require separate evidence. Do not flag intentional local selection when an unfiltered full-suite gate exists.
 - Vitest 5 treats `vite` as a required peer instead of a direct dependency. Under Yarn (especially strict PnP) the workspace consuming Vitest must explicitly declare a compatible `vite`; otherwise its import can fail. npm/pnpm/Bun normally install peers automatically. Do not flag an existing valid declaration or impose Yarn-specific advice on other package managers.
 
 These are compatibility checks, not reasons to demand an upgrade.

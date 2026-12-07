@@ -66,6 +66,8 @@ Edition migration lints can make syntax compile, but they cannot prove the safet
 
 ### 6. Cargo, features, and compatibility
 - MSRV/edition mismatch with used syntax/APIs;
+- Rust 1.100 stabilizes the never type `!` in type positions such as `Result<T, !>` and aliases `Infallible` to it; older MSRVs may still require `Infallible`. Never-type fallback also changes from `()` to `!` in pre-2024 editions: check actual inference/coherence failures, not every diverging expression. Rust 1.100.1 fixes a compiler regression involving valid `Iterator` implementations; distinguish toolchain bugs from source bugs.
+- Rust 1.100 stabilizes the core `Allocator` API and `DropGuard`; trace allocator identity/layout at ownership transfer, and verify rollback guards are dismissed only on commit. Do not call these APIs nightly-only on supported toolchains or require them as replacements for working RAII.
 - feature combinations that fail to compile or change safety unexpectedly;
 - dependency default features pulling large/unwanted runtime surfaces when the project intentionally curates features;
 - yanked/insecure/deprecated dependencies when evidenced by project tooling;

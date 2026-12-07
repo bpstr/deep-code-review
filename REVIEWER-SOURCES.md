@@ -45,6 +45,7 @@ Calibration takeaway: variables that change query results belong in query identi
 
 Primary:
 
+- Vite 8.4 announcement (opt-in filesystem allow-list and browser-dependent import retry): https://vite.dev/blog/announcing-vite8-4
 - Vite 8 announcement: https://vite.dev/blog/announcing-vite8
 - Vite 8.1 announcement / experimental bundled dev mode: https://vite.dev/blog/announcing-vite8-1
 - Migration from Vite 7: https://vite.dev/guide/migration
@@ -58,7 +59,7 @@ Additional:
 
 - Vite React Best Practices skill: https://github.com/claudiocebpaz/vite-react-best-practices
 
-Calibration takeaway: Vite 8 uses Rolldown for production builds and dependency optimization. `build.rollupOptions` and `optimizeDeps.esbuildOptions` may remain compatibility aliases while being deprecated; do not call them broken solely because they are old names. Inspect actual translation/semantic differences, plugin compatibility, module-graph breadth, environment exposure, dev-server trust boundaries, production build behavior, SPA rewrites/caching, and deployment base paths. Vite 8.1 bundled dev mode is experimental and workload-specific, not a universal recommendation.
+Calibration takeaway: Vite 8 uses Rolldown for production builds and dependency optimization. `build.rollupOptions` and `optimizeDeps.esbuildOptions` may remain compatibility aliases while being deprecated; do not call them broken solely because they are old names. Inspect actual translation/semantic differences, plugin compatibility, module-graph breadth, environment exposure, dev-server trust boundaries, production build behavior, SPA rewrites/caching, and deployment base paths. Vite 8.1 bundled dev mode is experimental and workload-specific, not a universal recommendation. Vite 8.4 adds opt-in extended filesystem checks and an empty allow-list mode; absence alone is not an exposure. Dynamic-import retry depends on browser support.
 
 ## Web testing
 
@@ -67,6 +68,7 @@ Calibration takeaway: Vite 8 uses Rolldown for production builds and dependency 
 Primary:
 
 - Vitest guide: https://vitest.dev/guide/
+- Vitest 5.1 announcement (experimental affected-test selection): https://vitest.dev/blog/vitest-5-1.html
 - Vitest 5 announcement: https://vitest.dev/blog/vitest-5
 - Migration guide (including Vitest 4 and 5): https://vitest.dev/guide/migration/
 - Vitest 5 migration prerequisites and Yarn peer dependency: https://vitest.dev/guide/migration/#migrating-to-vitest-5-0
@@ -74,7 +76,7 @@ Primary:
 - Timers: https://vitest.dev/guide/mocking/timers
 - Browser Mode: https://vitest.dev/guide/browser/
 
-Calibration takeaway: understand the installed major before reasoning about mock lifecycle. Vitest 4 changed `vi.restoreAllMocks` semantics; Vitest 5 defaults `clearMocks` to true, so explicit manual clearing is not universally required. Vitest 5 requires Node >=22.12 and Vite >=6.4; with Yarn, the Vitest-consuming workspace must explicitly declare the `vite` peer unlike managers that install peers automatically. Understand hoisted mocks, fake timers and execution environment before calling a test deterministic. Browser Mode is appropriate when real browser behavior matters, not as a universal replacement for fast DOM-shim tests.
+Calibration takeaway: understand the installed major before reasoning about mock lifecycle. Vitest 4 changed `vi.restoreAllMocks` semantics; Vitest 5 defaults `clearMocks` to true, so explicit manual clearing is not universally required. Vitest 5 requires Node >=22.12 and Vite >=6.4; with Yarn, the Vitest-consuming workspace must explicitly declare the `vite` peer unlike managers that install peers automatically. Vitest 5.1 `--since-last-run` is an experimental affected-test selector, not evidence that every test ran. Understand hoisted mocks, fake timers and execution environment before calling a test deterministic. Browser Mode is appropriate when real browser behavior matters, not as a universal replacement for fast DOM-shim tests.
 
 ### Testing Library
 
@@ -122,6 +124,8 @@ Calibration takeaway: `exports` encapsulates undeclared subpaths and can make an
 
 Primary:
 
+- TypeScript 7.0 native compiler / compatibility API / removed options: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
+- TypeScript 7.1 RC (preview, new API): https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/
 - TypeScript 6.0 release notes: https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html
 - TypeScript 6.0 announcement / TS5112: https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/
 - exactOptionalPropertyTypes: https://www.typescriptlang.org/tsconfig/exactOptionalPropertyTypes.html
@@ -130,7 +134,7 @@ Primary:
 - verbatimModuleSyntax: https://www.typescriptlang.org/tsconfig/verbatimModuleSyntax.html
 - moduleResolution: https://www.typescriptlang.org/tsconfig/moduleResolution.html
 
-Calibration takeaway: compiler flags are contract tools, not mandatory style settings. TypeScript 6.0 changes several defaults and removes/deprecates legacy options, including removal of `moduleResolution: classic`/`outFile` and deprecation of `moduleResolution: node`/`node10`, `baseUrl`, ES5 target and other legacy paths. Check the installed compiler: a TS6 removal can be a compile blocker, while a deprecation or omitted default should not be misreported as a current runtime bug. TS5112 is specific to `tsc foo.ts` alongside a discovered `tsconfig.json`; use `tsc -p` or `--ignoreConfig` based on intent.
+Calibration takeaway: compiler flags are contract tools, not mandatory style settings. TypeScript 6.0 changes several defaults and removes/deprecates legacy options, including removal of `moduleResolution: classic`/`outFile` and deprecation of `moduleResolution: node`/`node10`, `baseUrl`, ES5 target and other legacy paths. Check the installed compiler: a TS6 removal can be a compile blocker, while a deprecation or omitted default should not be misreported as a current runtime bug. TypeScript 7.0 makes TS6 deprecations hard errors and separates the native CLI from the legacy JavaScript API; verify actual aliases and API consumers. 7.1 is still RC as of December 7, 2026. TS5112 is specific to `tsc foo.ts` alongside a discovered `tsconfig.json`; use `tsc -p` or `--ignoreConfig` based on intent.
 
 ## Accessibility
 
@@ -158,13 +162,15 @@ Calibration takeaway: reason about effective cancellation/deadlines and resource
 Primary:
 
 - Current Rust release notes: https://doc.rust-lang.org/stable/releases.html
+- Rust 1.100 announcement: https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/
+- Rust 1.100.1 compiler regression fix: https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/
 - Rust 1.99 announcement (C-ABI variadic definitions and Box ownership): https://blog.rust-lang.org/2026/10/01/Rust-1.99.0/
 - Rust 2024 unsafe operations in unsafe functions: https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html
 - Rust 2024 newly unsafe functions: https://doc.rust-lang.org/stable/edition-guide/rust-2024/newly-unsafe-functions.html
 - Rust 2024 unsafe attributes: https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-attributes.html
 - Rust 2024 unsafe extern blocks: https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html
 
-Calibration takeaway: Rust 1.99 makes C-ABI variadic definitions stable, though argument and ownership invariants remain unsafe contracts; reclaim-after-`Box::leak` is especially risky. Edition migration can add required syntax but cannot prove safety invariants. Review against the crate's MSRV and edition. Current compiler lints may expose additional correctness risks, but avoid speculative `#[inline]`, hasher, `Cow`, or dynamic-dispatch performance findings without evidence.
+Calibration takeaway: Rust 1.99 makes C-ABI variadic definitions stable, though argument and ownership invariants remain unsafe contracts; reclaim-after-`Box::leak` is especially risky. Rust 1.100 stabilizes the never type, core Allocator API and DropGuard; 1.100.1 fixes an Iterator inference regression. Edition migration can add required syntax but cannot prove safety invariants. Review against the crate's MSRV and edition. Current compiler lints may expose additional correctness risks, but avoid speculative `#[inline]`, hasher, `Cow`, or dynamic-dispatch performance findings without evidence.
 
 ## Python
 
@@ -187,10 +193,12 @@ Calibration takeaway: cancellation is control flow and should normally propagate
 Primary:
 
 - PHP 8.4 release: https://www.php.net/releases/8.4/en.php
+- PHP 8.6 release (November 19, 2026): https://www.php.net/releases/8.6/en.php
+- PHP 8.6 incompatible changes: https://www.php.net/manual/en/migration86.incompatible.php
 - PHP 8.5 release: https://www.php.net/releases/8.5/en.php
 - PHP release/news page: https://www.php.net/
 
-Calibration takeaway: property hooks/asymmetric visibility and later language features are useful only when supported by the project's declared runtime and when they strengthen a real contract. Laravel/Symfony conventions are framework-specific, not universal PHP requirements. As of November 2, 2026, PHP 8.6 is still a release-candidate testing line; do not apply preview-only 8.6 behavior to production projects unless they explicitly target it. Refresh this statement when 8.6 becomes stable.
+Calibration takeaway: property hooks/asymmetric visibility and later language features are useful only when supported by the project's declared runtime and when they strengthen a real contract. Laravel/Symfony conventions are framework-specific, not universal PHP requirements. PHP 8.6 became stable November 19, 2026. Version-gate partial application, readonly defaults, changed PCRE failure behavior and persistent PDO_PGSQL session reset; trace actual runtime and extension use.
 
 ## Review-quality policy
 

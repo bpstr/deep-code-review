@@ -20,7 +20,8 @@ Inspect `composer.json` PHP constraints and CI/runtime versions before recommend
 - readonly/enums/value objects when they enforce an invariant more clearly than loose arrays/constants;
 - PHP 8.3 `#[\Override]` where override mistakes are plausible;
 - PHP 8.4 property hooks and asymmetric visibility when they can replace fragile getter/setter boilerplate or enforce write boundaries;
-- PHP 8.5 additions/deprecations only when the declared runtime supports them;
+- PHP 8.5 and stable PHP 8.6 additions/deprecations only when the declared runtime supports them; partial function application and readonly property defaults must not be suggested for older supported runtimes;
+- PHP 8.6 migration: `preg_grep()` returns `false` rather than a partial array on PCRE execution error. Trace callers processing potentially malformed UTF-8 with `/u`; check explicit failure handling rather than assuming an array. Invalid `array_filter` modes, `pathinfo` flags, and `scandir` sort orders now throw `ValueError`; inspect reachable invalid inputs, not every use.
 - loose comparison/type juggling on security or identity-sensitive paths;
 - dynamic properties/deprecated behavior incompatible with the supported PHP version.
 
@@ -63,6 +64,7 @@ Trace actual flows for:
 - N+1 with realistic multiplicative query count;
 - race-prone `firstOrCreate`/pre-check flows without backing unique constraints when duplicates break invariants;
 - multi-write operations requiring transactions;
+- PHP 8.6 PDO_PGSQL persistent connections reset session state (including `SET` settings and temporary tables) when the last PDO object using the connection is destroyed; prepared SQL statements survive. Check code relying on state across handle lifetimes; do not flag explicit initialization per checkout or nonpersistent connections merely for using PDO.
 - unbounded `all()`/collection materialization on large/user-sized datasets;
 - unsafe schema changes during rolling deploys;
 - index recommendations only when query shape/cardinality/evidence supports them.
@@ -101,6 +103,6 @@ Include Classification, Location, Severity, Category, Issue Description, Recomme
 
 ## Knowledge basis
 
-Be aware of current PHP 8.4 features such as property hooks and asymmetric visibility, and PHP 8.5 additions, but never recommend syntax above the project's declared runtime. Treat modern language features as tools for stronger contracts, not mandatory style upgrades.
+Be aware of current PHP 8.4 features such as property hooks and asymmetric visibility, and PHP 8.5/8.6 additions, but never recommend syntax above the project's declared runtime. Treat modern language features as tools for stronger contracts, not mandatory style upgrades.
 
 Remember: modern PHP is capable of strong explicit contracts. Review whether those contracts hold at runtime, across database races, and through framework boundaries.

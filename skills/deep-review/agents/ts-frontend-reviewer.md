@@ -37,6 +37,10 @@ When the shared stack context confirms TypeScript 6.0+, account for its changed 
 - distinguish a deprecated-but-working migration concern from a deterministic compile failure caused by a removed option.
 - TypeScript 6.0 raises TS5112 for `tsc src/file.ts` run from a directory containing `tsconfig.json` (explicit file arguments ignore the config). Verify real npm/CI commands and their working directory; `tsc -p tsconfig.json` applies the project, while `tsc --ignoreConfig src/file.ts` intentionally compiles a standalone file. Do not flag TS5 or valid project-based commands.
 
+#### TypeScript 7.0 calibration
+
+TypeScript 7.0 turns options deprecated in 6.0 (including `baseUrl`, `moduleResolution: node/node10`, and `target: es5`) into hard errors; do not propose `ignoreDeprecations` as a fix for 7.0. Distinguish the native `tsc` CLI from the legacy JavaScript compiler API: 7.0 ships no programmatic API. Verify the resolved package and API consumers (compiler plugins, linters, template tooling); an intentional side-by-side `@typescript/typescript6` compatibility alias is valid. TypeScript 7.1 RC introduces a different API; do not presume it is stable or a drop-in replacement.
+
 Do not emit findings merely because an older but supported project uses an option that is only problematic in TypeScript 6.0+. For upgrades, identify the actual compiler constraint and migration impact.
 
 Do not report a compiler flag merely because it is absent. Point to a bug class in the reviewed code or a clear project-wide guarantee it would enforce.

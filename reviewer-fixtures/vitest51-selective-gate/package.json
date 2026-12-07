@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "devDependencies": {
+    "vitest": "5.1.0",
+    "vite": "8.4.0"
+  },
+  "scripts": {
+    "test:full": "vitest run --since-last-run"
+  }
+}

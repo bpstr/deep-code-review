@@ -110,7 +110,7 @@ For full/smart reviews and explicit version-sensitive specialists, the runner pe
 - TypeScript module/configuration constraints;
 - Python 3.15 lazy-import and explicit free-threading signals where relevant;
 - Node `require(esm)` engine and Vitest 5/Yarn peer compatibility where relevant;
-- version-sensitive review constraints.
+- version-sensitive review constraints, including TypeScript 7 native CLI/API separation, PHP 8.6 migration behavior and selective Vitest 5.1 test runs.
 
 Every specialist reads the same profile instead of independently guessing versions. If profiling fails, specialists fall back to manifest/config inspection and the final report notes the coverage gap.
 

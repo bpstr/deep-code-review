@@ -15,13 +15,13 @@ Use `unknown` when a fact cannot be established. Do not guess versions from curr
 
 ### Languages and versions
 For each relevant language/runtime, report declared or lockfile-resolved versions when available:
-- Node.js and TypeScript
+- Node.js and TypeScript; for TypeScript 7, distinguish the native CLI version from any separately resolved JavaScript compiler API / `@typescript/typescript6` alias used by tooling
 - React and major frontend framework/runtime versions
 - Vite and meta-framework versions
 - Go toolchain/module Go version
 - Rust edition/MSRV/toolchain when declared
 - Python `requires-python`/tool configuration, including 3.15-only syntax when relevant
-- PHP runtime constraint
+- PHP runtime constraint and deployed PHP/extension versions when known (including PHP 8.6 migration paths and persistent PDO_PGSQL usage when relevant)
 - other clearly relevant runtimes
 
 Distinguish declared ranges (for example `^19.0.0`) from exact/resolved versions.
@@ -64,7 +64,7 @@ Report detected test tools and environments:
 - Testing Library
 - Playwright/Cypress
 - jsdom/happy-dom/Browser Mode/real-browser settings
-- retries, parallelism, projects, or notable test isolation configuration when explicit
+- retries, parallelism, projects, selective test commands (`--changed`, Vitest 5.1 `--since-last-run`) and any separate full-suite CI gate, or notable test isolation configuration when explicit
 - mock lifecycle configuration (`clearMocks`, `resetMocks`, `restoreMocks`) when it changes major-version defaults or reviewed behavior
 - for Vitest 5, record Node/Vite compatibility and whether a Yarn workspace declares the required Vite peer, unless another package manager resolves it
 

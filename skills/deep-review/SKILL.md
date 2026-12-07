@@ -85,7 +85,7 @@ DEEP_REVIEW_CALLER="$CALLER_PROVIDER" DEEP_REVIEW_AUTO_SPECIALISTS=0 bash "$SKIL
 
 Existing aspect names and direct reviewer IDs remain valid. `smart` is an explicit alias for a full stack-aware review. Explicit stack reviewers still receive stack profiling even when automatic routing is disabled.
 
-Version-sensitive cases include Python 3.15 deferred lazy-import initialization, TypeScript 6 TS5112 in file-specific `tsc` commands, Node's synchronous `require(esm)` interoperability, and Vitest 5's explicit Vite peer under Yarn. Always establish the actual package root/runtime/major; these checks belong inside existing specialists and add no selectors or model calls.
+Version-sensitive cases include Python 3.15 deferred lazy-import initialization, TypeScript 6 TS5112 in file-specific `tsc` commands, Node's synchronous `require(esm)` interoperability, and Vitest 5's explicit Vite peer under Yarn. Also distinguish TypeScript 7.0 native CLI from legacy API consumers, PHP 8.6 migration behavior, Rust 1.100 MSRV, Vite 8.4 opt-in security and Vitest 5.1 selective execution. Always establish the actual package root/runtime/major; these checks belong inside existing specialists and add no selectors or model calls.
 
 ## Backend framework review
 

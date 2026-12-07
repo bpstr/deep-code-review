@@ -35,6 +35,7 @@ Check relevant server configuration:
 - proxy rules that forward authentication headers/cookies to unintended origins;
 - CORS settings broader than the intended development topology;
 - plugins that read arbitrary files or resolve symlinks around expected filesystem restrictions;
+- Vite 8.4 introduces opt-in allow-list file serving via `server.fs.strict: 'extended'` together with `server.fs.allow: []`; extended checks cover plugin-loaded modules except virtual IDs beginning with `\0`. Verify actual plugin-generated asset references and `this.environment.addSafeModule` when supported. Do not treat ordinary `strict: true` or absence of the opt-in as a vulnerability without a reachable exposure; do not recommend these options to older Vite versions.
 - relying on the Vite dev server or `vite preview` as the production server.
 
 ### 3. Module resolution and TypeScript integration
@@ -107,6 +108,7 @@ For Vite SPAs with client-side routing, check deployment artifacts/configuration
 - caching `index.html` so aggressively that it points at stale/deleted hashed assets after deploys;
 - hashed assets not receiving long-lived immutable caching where the deployment platform supports it;
 - deployment assumptions that confuse SPA static routing with server-side routing;
+- retry logic for failed dynamic imports must respect browser support: Vite 8.4 improves CSS preload retries, but module-fetch retries depend on the browser; older supported browsers may still require reload/recovery. Do not assume a second `import()` always succeeds after a transient failure.
 - service-worker/update strategy that can pin incompatible HTML and asset versions.
 
 Do not require SPA rewrites for multi-page apps, SSR deployments, or hosts that already provide an equivalent fallback.

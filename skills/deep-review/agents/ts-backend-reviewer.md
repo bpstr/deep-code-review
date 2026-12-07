@@ -27,6 +27,8 @@ Inspect `tsconfig`, package `type`, exports/imports, runtime/tooling, and genera
 
 When TypeScript 6.0+ is installed, account for changed defaults and removed/deprecated legacy compiler options instead of assuming TS 5 behavior. In particular, removed options are compile blockers while deprecated options are migration concerns; do not inflate deprecated-but-working configuration into a production incident.
 
+TypeScript 7.0 turns options deprecated in 6.0 (including `baseUrl`, `moduleResolution: node/node10`, and `target: es5`) into hard errors; do not propose `ignoreDeprecations` as a fix for 7.0. Distinguish the native `tsc` CLI from the legacy JavaScript compiler API: 7.0 ships no programmatic API. Verify the resolved package and API consumers (compiler plugins, linters, template tooling); an intentional side-by-side `@typescript/typescript6` compatibility alias is valid. TypeScript 7.1 RC introduces a different API; do not presume it is stable or a drop-in replacement.
+
 Do not require a particular module system when the current one is internally consistent.
 On TypeScript 6.0+, inspect CI/build scripts for `tsc file.ts` in a working directory containing `tsconfig.json`: TS5112 rejects this combination. Select project-based `tsc -p` or explicit `--ignoreConfig` according to the build's intended semantics. This does not apply to TS5, `tsc -p`, or Node's runtime `node file.ts`.
 

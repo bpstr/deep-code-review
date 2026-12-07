@@ -50,6 +50,17 @@ grep -Fq 'Rust 1.99' "$AGENTS/rust-reviewer.md"
 grep -q 'property hooks' "$AGENTS/php-reviewer.md"
 grep -q 'asymmetric visibility' "$AGENTS/php-reviewer.md"
 
+# December 2026: version-specific blockers and false-positive guards.
+grep -Fq 'TypeScript 7.0' "$AGENTS/ts-frontend-reviewer.md"
+grep -Fq '@typescript/typescript6' "$AGENTS/ts-backend-reviewer.md"
+grep -Fq "server.fs.strict: 'extended'" "$AGENTS/vite-reviewer.md"
+grep -Fq -- '--since-last-run' "$AGENTS/web-testing-reviewer.md"
+grep -Fq 'PDO_PGSQL' "$AGENTS/php-reviewer.md"
+grep -Fq 'preg_grep()' "$AGENTS/php-reviewer.md"
+grep -Fq 'Rust 1.100' "$AGENTS/rust-reviewer.md"
+grep -Fq 'TypeScript 7.0 native compiler' "$ROOT/REVIEWER-SOURCES.md"
+grep -Fq 'PHP 8.6 incompatible changes' "$ROOT/REVIEWER-SOURCES.md"
+
 # Shared version context must carry the facts specialists depend on.
 grep -q 'native Node TypeScript stripping' "$STACK"
 grep -q 'Vite 8' "$STACK"

@@ -79,7 +79,7 @@ Manifest lookup walks from changed files toward the repository root so monorepo 
 
 ### TypeScript
 
-Review compiler/runtime reality rather than source syntax alone. Important optional checks include `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noUncheckedSideEffectImports`, `verbatimModuleSyntax`, and a `moduleResolution` mode consistent with the actual runtime/bundler. TypeScript 6.0 changed defaults, removed/deprecated legacy options, and raises TS5112 on file-specific `tsc` arguments beside `tsconfig.json`; these checks are version-gated.
+Review compiler/runtime reality rather than source syntax alone. Important optional checks include `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noUncheckedSideEffectImports`, `verbatimModuleSyntax`, and a `moduleResolution` mode consistent with the actual runtime/bundler. TypeScript 6.0 changed defaults, removed/deprecated legacy options, and raises TS5112 on file-specific `tsc` arguments beside `tsconfig.json`; these checks are version-gated. TypeScript 7.0 makes 6.0-deprecated options hard errors and lacks the legacy JavaScript API; the supported side-by-side TS6 API alias is not a defect. TypeScript 7.1 RC remains preview.
 
 ### React
 
@@ -87,11 +87,11 @@ Prioritize correctness, waterfalls and bundle/loading cost before memoization. R
 
 ### Vite
 
-For Vite 8, reason about Rolldown rather than old Rollup/esbuild implementation assumptions. Compatibility aliases are calibrated as migrations rather than failures unless they break behavior. Continue to inspect plugin hook cost, resolution operations, barrels/module breadth, dependency optimization and measured profiling before proposing tuning.
+For Vite 8, reason about Rolldown rather than old Rollup/esbuild implementation assumptions. Compatibility aliases are calibrated as migrations rather than failures unless they break behavior. Vite 8.4 adds opt-in extended filesystem allow-list checks and browser-dependent dynamic-import retry improvements; trace actual exposure or recovery rather than mandating opt-in. Continue to inspect plugin hook cost, resolution operations, barrels/module breadth, dependency optimization and measured profiling before proposing tuning.
 
 ### Web testing
 
-Vitest mock lifecycle is version-sensitive. Vitest 5 defaults `clearMocks` on, requires Node >=22.12/Vite >=6.4, and Yarn needs an explicit compatible Vite peer; Vitest 4 changed `vi.restoreAllMocks` behavior. Testing Library and Playwright guidance remains user-facing/semantic and synchronization-focused rather than selector-style dogma.
+Vitest mock lifecycle is version-sensitive. Vitest 5 defaults `clearMocks` on, requires Node >=22.12/Vite >=6.4, and Yarn needs an explicit compatible Vite peer; Vitest 4 changed `vi.restoreAllMocks` behavior. Vitest 5.1 affected-test selection is valid for local feedback but cannot be represented as full-suite execution. Testing Library and Playwright guidance remains user-facing/semantic and synchronization-focused rather than selector-style dogma.
 
 ### Node / packages
 
@@ -107,7 +107,7 @@ Go 1.27 adds generic methods and `testing/synctest.Sleep`. Reviewers must check 
 
 ### Rust
 
-Rust 1.99.1 is the latest stable patch as of November 2, 2026; 1.99 stabilizes C-ABI variadic definitions and tightens reclaim-after-`Box::leak` guidance; the existing Rust 2024 unsafe/soundness coverage remains valid. Continue to review against MSRV/edition and avoid speculative `#[inline]`, hasher, `Cow`, or generics-vs-dynamic-dispatch performance findings without evidence.
+Rust 1.100.1 (November 27, 2026) fixes an Iterator inference regression in 1.100.0. Rust 1.100 stabilizes the never type, core Allocator API and DropGuard; review against MSRV and actual invariants. Rust 1.99 stabilizes C-ABI variadic definitions and tightens reclaim-after-`Box::leak` guidance; the existing Rust 2024 unsafe/soundness coverage remains valid. Continue to review against MSRV/edition and avoid speculative `#[inline]`, hasher, `Cow`, or generics-vs-dynamic-dispatch performance findings without evidence.
 
 ### Python
 
@@ -115,7 +115,7 @@ Python 3.15 became stable October 9, 2026. Explicit/global lazy imports defer re
 
 ### PHP
 
-PHP 8.4/8.5 guidance remains current for stable production lines. As of November 2, 2026, PHP 8.6 is still at release candidate RC4, so preview-only behavior must not be applied unless a project explicitly targets it.
+PHP 8.6 became stable November 19, 2026. Review actual version-gated syntax, PCRE failure handling and persistent PDO_PGSQL session state; older supported runtimes retain their previous semantics.
 
 ## Reviewer quality policy
 
@@ -137,7 +137,7 @@ Calibration includes React prop mutation and Compiler memoization, Vite client s
 
 These behavioral fixtures complement—not replace—the cheap prompt/routing/factual smoke tests.New paired cases exercise Python 3.15 lazy initialization versus legitimate lazy imports; TS6 TS5112 versus project `tsc -p`; modern Node synchronous versus top-level-await ESM require; and Vitest 5 Yarn missing versus declared Vite peer.
 
- They are expected to have some model variance, so they should inform calibration trends rather than become a mandatory install gate.
+ December 2026 pairs add TS7 removed options, PHP 8.6 PCRE errors, Rust 1.100 MSRV and Vitest 5.1 selective execution. They are expected to have some model variance, so they should inform calibration trends rather than become a mandatory install gate.
 
 ## Experimental production reviewers
 
