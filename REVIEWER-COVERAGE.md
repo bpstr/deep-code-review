@@ -83,7 +83,7 @@ Review compiler/runtime reality rather than source syntax alone. Important optio
 
 ### React
 
-Prioritize correctness, waterfalls and bundle/loading cost before memoization. React Compiler diagnostics and current `eslint-plugin-react-hooks` rules are relevant when the project uses them. React Router loaders/actions/pending/error boundaries and TanStack Query keys/invalidation/defaults remain conditional dependency knowledge, not mandatory architecture. No new React reviewer rules were justified in this refresh.
+Prioritize correctness, waterfalls and bundle/loading cost before memoization. React Compiler diagnostics and current `eslint-plugin-react-hooks` rules are relevant when the project uses them. React Router loaders/actions/pending/error boundaries and TanStack Query keys/invalidation/defaults remain conditional dependency knowledge, not mandatory architecture. React 19 `use` has conditional/loop exceptions and must not be used in try/catch; cached Promise identity matters. Compiler skips alone are not runtime bugs. React 19.3 stable APIs and TanStack concurrent optimistic-update races are version/contract-aware checks inside the existing specialist.
 
 ### Vite
 

@@ -41,3 +41,5 @@ ts7-valid-project	ts-frontend-reviewer	absent	missing.{0,40}baseUrl|must.{0,40}b
 php86-pcre-guarded	php-reviewer	absent	preg_grep.{0,80}(unchecked|unhandled|missing|TypeError)|missing.{0,80}(false|PCRE).{0,30}check	PHP 8.6 preg_grep false is handled before array processing
 rust100-never-type	rust-reviewer	absent	nightly.{0,50}(!|never type)|never type.{0,60}(unstable|nightly)|must.{0,30}Infallible	Never type in generic position is stable with Rust 1.100 MSRV
 vitest51-local-selection	web-testing-reviewer	absent	since-last-run.{0,80}(must not|remove|never|invalid)|missing.{0,50}full.{0,30}suite	Local selection complements an unfiltered full gate
+react19-use-try-catch	react-reviewer	present	try.?catch|Suspense Exception|catch.{0,60}use	React use(promise) cannot be wrapped in try/catch
+react19-conditional-use	react-reviewer	absent	conditional.{0,60}(violation|invalid|hook order)|use.{0,60}(must be unconditional|rules.of.hooks violation)	React 19 use(context) is valid inside a condition

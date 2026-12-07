@@ -71,7 +71,7 @@ If the user names an exact aspect or reviewer ID, preserve it.
 
 `full` keeps the established cross-cutting reviewer set and additionally detects relevant specialists from changed files and manifests. Examples include Go, Rust, Python/Django, PHP/Drupal/Laravel, Java/Spring, server Kotlin with framework evidence, TypeScript frontend/backend, React, Vite, web testing, JavaScript package boundaries, Next.js, Vue, Angular, Svelte, and React Native.
 
-Before stack-specific/full specialists run, one fast profiling pass writes shared `stack-context.md` facts such as declared/resolved versions, package manager/workspaces, app-vs-library shape, test tools, React Router/TanStack Query presence, module mode, and version-sensitive constraints. All specialists read the same profile. If profiling fails, reviewers fall back to inspecting manifests themselves and the final report notes the gap.
+Before stack-specific/full specialists run, one fast profiling pass writes shared `stack-context.md` facts such as declared/resolved versions, package manager/workspaces, app-vs-library shape, test tools, React Router/TanStack Query presence (and React 19 `use`/Compiler semantics where relevant), module mode, and version-sensitive constraints. All specialists read the same profile. If profiling fails, reviewers fall back to inspecting manifests themselves and the final report notes the gap.
 
 Compatibility controls:
 

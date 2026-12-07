@@ -199,6 +199,8 @@ For **React Router**, it can reason about loaders/clientLoaders, actions/fetcher
 
 For **TanStack Query**, it checks query identity, query-key variables, cache ownership, mutation invalidation/update behavior, configured/default staleness/refetch semantics, dependent queries and optimistic-update races without treating defaults as defects.
 
+React 19's conditional `use` API is distinguished from ordinary hooks, and Compiler diagnostics are not automatically runtime defects. Optimistic query-cache updates are evaluated for overlapping mutation/refetch races rather than requiring cache writes for UI-only optimism.
+
 This keeps reviewer count and synthesis noise under control.
 
 ## Language and platform reviewers

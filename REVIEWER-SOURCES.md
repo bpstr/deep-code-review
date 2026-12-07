@@ -8,6 +8,8 @@ The prompts intentionally summarize principles rather than copying source text. 
 
 Primary:
 
+- React 19.3 announcement: https://react.dev/blog/2026/09/09/react-19-3
+- React `use` API: https://react.dev/reference/react/use
 - React — Rules of React: https://react.dev/reference/rules
 - React — eslint-plugin-react-hooks and React Compiler diagnostics: https://react.dev/reference/eslint-plugin-react-hooks
 - React — You Might Not Need an Effect: https://react.dev/learn/you-might-not-need-an-effect
@@ -17,7 +19,7 @@ Additional high-value corpus:
 - Vercel Labs React Best Practices skill: https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices
 - Vercel introduction / prioritization rationale: https://vercel.com/blog/introducing-react-best-practices
 
-Calibration takeaway: prioritize eliminating async waterfalls and unnecessary bundle work before low-level rerender/JavaScript micro-optimization. React Compiler-aware projects should not receive blanket missing-`useMemo`/`useCallback`/`React.memo` findings.
+Calibration takeaway: prioritize eliminating async waterfalls and unnecessary bundle work before low-level rerender/JavaScript micro-optimization. React Compiler-aware projects should not receive blanket missing-`useMemo`/`useCallback`/`React.memo` findings. React 19 `use` permits conditional and loop calls unlike ordinary hooks; distinguish unsupported compilation from runtime correctness. React 19.3 ViewTransition and Fragment refs are stable.
 
 ### React Router
 
@@ -38,6 +40,8 @@ Primary:
 - Important defaults: https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults
 - Query invalidation: https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation
 - Query functions: https://tanstack.com/query/latest/docs/framework/react/guides/query-functions
+- Optimistic updates: https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates
+- TkDodo — Concurrent Optimistic Updates in React Query (practitioner analysis): https://tkdodo.eu/blog/concurrent-optimistic-updates-in-react-query
 
 Calibration takeaway: variables that change query results belong in query identity. Evaluate invalidation/refetch/staleness/retries against the installed version and actual configuration; defaults are context, not automatic defects.
 

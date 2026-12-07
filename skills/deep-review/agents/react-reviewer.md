@@ -37,7 +37,7 @@ Treat effects as synchronization boundaries, not a general sequencing mechanism:
 - async effects that race, overwrite newer state, or update after ownership changes;
 - synchronous `setState` in effects where the value can be calculated during render;
 - ref reads/writes during render that affect output;
-- hooks called conditionally, in loops, callbacks, or unstable factories;
+- ordinary hooks called conditionally, in loops, callbacks, or unstable factories; React 19 `use` is an explicit exception for conditions and loops, not for event callbacks, module scope, or `try/catch`. For `use(promise)`, check cached promise identity across renders and Suspense/Error Boundary ownership; do not flag valid conditional `use(context)` as a hook-order violation.
 - custom hooks that hide surprising global side effects or lifecycles.
 
 Do not recommend an effect solely to mirror props into state. Prefer rendering from the source value or resetting state through identity when that matches the intended UX.
@@ -69,7 +69,9 @@ Only report performance findings with a plausible user-visible or measurable cos
 
 Inspect package/config/lint setup before giving memoization advice:
 - if React Compiler is enabled, prefer fixing compiler diagnostics or Rules-of-React violations over adding manual memoization;
+- compiler diagnostics can be surfaced without Compiler adoption; a skipped optimization is not itself a runtime failure. Check whether a diagnostic demonstrates a Rules-of-React violation or only unsupported optimization;
 - recognize modern `eslint-plugin-react-hooks` rules including purity, immutability, refs, static components, set-state-in-render/effect, incompatible libraries, and compiler configuration;
+- React 19.3 stabilizes DOM `ViewTransition` and Fragment refs; do not call them experimental when the installed version supports them. Urgent updates do not trigger ViewTransition animation; verify transition ownership only when animation is part of the feature contract.
 - preserve intentional manual memoization when removing it would regress a measured path or violate compiler preservation rules;
 - do not require Compiler adoption in an otherwise correct project.
 
@@ -126,7 +128,7 @@ When `@tanstack/react-query` is present:
 - account for configured/default staleness, refetch-on-mount/focus/reconnect, retries, and garbage collection before calling network activity or cache retention a bug;
 - avoid effect-driven duplicate fetches around a query that already owns the request;
 - ensure enabled/conditional queries and dependent query keys cannot briefly request the wrong identity or leak data across users/tenants;
-- review optimistic updates for rollback/race correctness when concurrent mutations are possible.
+- review optimistic updates for rollback/race correctness when concurrent mutations are possible: an in-flight refetch may overwrite an optimistic write, a whole-snapshot rollback may discard a later successful mutation, and premature invalidation may briefly restore stale server state. Check same-key overlap and cancellation/serialization or rebasing before emitting a finding; UI-only optimism need not use cache cancellation.
 
 Do not recommend arbitrary `staleTime`, global disabling of refetches, or cache invalidation everywhere. Show the concrete stale-data/network/correctness consequence.
 
